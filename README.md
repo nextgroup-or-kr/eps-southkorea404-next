@@ -6,18 +6,18 @@ NEXTgroup used this model for the **electricity demand outlook** in
 **[NEXT Electricity Outlook 2026](https://nextgroup.or.kr/ko/research/publications/74036a0d-9e3d-4f70-bf2d-c56f436f9a7f)**.
 
 This model (EPS v4.0.4) does **not include electricity demand from AI data centers (AIDC) or other mega-projects.**
-The latest model that includes them (EPS v4.0.7) is available in the EPS web version → <https://energypolicy.solutions/home/southkorea/en>
+The latest model that includes them (EPS v4.0.7) is available in the EPS web version at <https://energypolicy.solutions/home/southkorea/en>.
 
 ---
 
-## 1. Scenario — 2035 NDC 61% Reduction
+## 1. 2035 NDC 61% Reduction Scenario
 
 | | |
 |---|---|
 | File | `2035NDC_61pct_reduction.cin` (policy lever settings) |
 | Implementation schedule | `InputData/plcy-schd/FoPITY/FoPITY-6.csv` (selected by the first line of the cin file, `Policy Implementation Schedule Selector = 6`) |
 | Target | 2035 net emissions 61% below 2018 (289.5 Mt CO₂e). The EPS does not model international mitigation (34.0 Mt), so results are compared with the **domestic target of 323.5 Mt** |
-| Design | Reflecting the government's major carbon reduction policy plans, policy lever values are set to meet the sector-level 2035 NDC emission targets. No carbon tax is used |
+| Design | Policy lever values are set so that each sector meets its 2035 NDC emission target, based on the government's carbon reduction policy plans. No carbon tax is used |
 
 **Main policy levers by sector**
 
@@ -35,9 +35,9 @@ The latest model that includes them (EPS v4.0.7) is available in the EPS web ver
 | Scenario | 2021 | 2030 | 2035 | 2040 | 2050 |
 |---|--:|--:|--:|--:|--:|
 | BAU (no policy) | 685.2 | 578.4 | 518.0 | 510.7 | 512.0 |
-| 61% reduction | 685.2 | 467.9 | **323.8** | 270.3 | 211.1 |
+| 2035 NDC 61% reduction scenario | 685.2 | 467.9 | **323.8** | 270.3 | 211.1 |
 
-In 2035, net emissions in the 61% reduction scenario are 323.8 Mt, within 0.1% of the domestic target of 323.5 Mt.
+Net emissions in the 2035 NDC 61% reduction scenario reach 323.8 Mt in 2035, within 0.1% of the domestic target of 323.5 Mt.
 For the electricity demand projections, see the report.
 
 > These figures were calculated with **Vensim DSS 10.4** when the report was prepared.
@@ -51,7 +51,7 @@ For the electricity demand projections, see the report.
 | `EPS.mdl` | The model (text format, for Vensim Pro and DSS) |
 | `EPS.vpmx` | Published version of the same model (opens in the free Vensim Model Reader) |
 | `InputData/` | Input data. The model reads the **csv** files; the xlsx files in the same folders are the editable sources used to produce them |
-| `2035NDC_61pct_reduction.cin` | Policy levers for the 61% reduction scenario |
+| `2035NDC_61pct_reduction.cin` | Policy levers for the 2035 NDC 61% reduction scenario |
 | `CreateDataLoggingScript.py` | Generates a Vensim command script (.cmd) for batch runs (DSS only) |
 | `OutputVarsToExport.lst` | Output variables to export in batch runs |
 | `WebAppData.xlsx` | Policy and graph settings for the web version |
@@ -66,7 +66,7 @@ For the electricity demand projections, see the report.
 
 The EPS runs in **Vensim**. Supported editions: **Model Reader (free), Pro, and DSS** (PLE and PLE Plus are not supported).
 
-- If you are new to Vensim, download the free **Vensim Model Reader** → <https://vensim.com/download/>
+- If you are new to Vensim, the free **Vensim Model Reader** is available at <https://vensim.com/free-download/>.
 - These instructions are for Windows.
 
 ### 3-2. Run in the Vensim interface (all editions, including Model Reader)
@@ -75,7 +75,7 @@ The EPS runs in **Vensim**. Supported editions: **Model Reader (free), Pro, and 
    Keep the `InputData/` folder next to the model files — the model reads its csv files every time it runs.
 2. Open `EPS.vpmx` in Vensim (Pro and DSS can also open `EPS.mdl`).
 3. **BAU (no policy)**: Enter a name (e.g., `BAU`) in the **Run Name** box on the toolbar and click **Simulate** (▶).
-4. **61% reduction scenario**: In the simulation setup, select `2035NDC_61pct_reduction.cin` as the **Changes** file,
+4. **2035 NDC 61% reduction scenario**: In the simulation setup, select `2035NDC_61pct_reduction.cin` as the **Changes** file,
    change the Run Name (e.g., `NDC61`), and click Simulate.
 5. To view results, select a variable and use the graph and table tools, or load both runs to compare them.
 
