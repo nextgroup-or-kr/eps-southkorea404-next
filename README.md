@@ -40,9 +40,7 @@ The latest model that includes them (EPS v4.0.7) is available in the EPS web ver
 In 2035, net emissions in the 61% reduction scenario are 323.8 Mt, within 0.1% of the domestic target of 323.5 Mt.
 For the electricity demand projections, see the report.
 
-> These figures were calculated with **Vensim DSS 10.4** when the report was prepared. Running the model with Vensim 11.x
-> gives small differences in the power sector (generation mix) — in NEXTgroup's rerun, 2035 net emissions in the
-> 61% reduction scenario are 322.0 Mt (−0.6%).
+> These figures were calculated with **Vensim DSS 10.4** when the report was prepared.
 
 ---
 
