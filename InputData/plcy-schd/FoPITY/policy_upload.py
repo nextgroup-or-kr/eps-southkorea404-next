@@ -4,37 +4,37 @@ from pprint import pprint
 
 def convert_csv_to_policy_elements(csv_file):
     """
-    CSV 파일을 읽어서 원래의 PolicyElements 튜플 형태로 변환하는 함수.
+    Reads the CSV file and converts it back into the original PolicyElements tuple format.
 
-    csv_file: 변환할 CSV 파일 경로
-    반환값: PolicyElements 형태의 튜플 데이터
+    csv_file: path to the CSV file to convert
+    Returns: tuple data in PolicyElements format
     """
     df = pd.read_excel(csv_file, sheet_name='csvfile')
 
     policy_elements = []
 
     for _, row in df.iterrows():
-        policy_name = tuple(row["Policy"].split(" X "))  # "X"로 연결된 정책을 다시 튜플로 변환
+        policy_name = tuple(row["Policy"].split(" X "))  # split the " X "-joined policy back into a tuple
         schedules = []
 
-        for col in df.columns[1:]:  # 첫 번째 컬럼(Policy) 제외하고 스케줄 컬럼 처리
-            if pd.notna(row[col]):  # NaN 값이 아닌 경우만 처리
+        for col in df.columns[1:]:  # schedule columns (skip the first column, Policy)
+            if pd.notna(row[col]):  # only non-NaN values
                 schedule_name = col
-                schedule_data = ast.literal_eval(row[col])  # 문자열을 리스트로 변환
+                schedule_data = ast.literal_eval(row[col])  # convert the string to a list
                 schedules.append((schedule_name, *schedule_data))
 
         policy_elements.append((policy_name, *schedules))
 
     return tuple(policy_elements)
 
-# 변환 실행 (예시: CSV 파일 경로를 실제 파일로 변경 필요)
+# Run the conversion (example: replace with the actual file path)
 PolicyElements = convert_csv_to_policy_elements("FoPITY-policy-elements-schedule.xlsx")
 
-# 변환된 데이터 출력 (예제 데이터 일부 출력)
+# Print part of the converted data (sample)
 for policy in PolicyElements[:15]:
     print(policy)
 
-# 특정 정책요소만 선택하여 확인
+# Look up specific policy elements
 def search_policy_elements(keyword, policy_elements):
     matching_policies = [
         policy for policy in policy_elements if any(keyword in item for item in policy[0])
@@ -43,7 +43,7 @@ def search_policy_elements(keyword, policy_elements):
     if matching_policies:
         pprint(matching_policies)
     else: 
-        print(f"{keyword}을 포함하는 정책요소를 찾을수 없습니다.")
+        print(f"No policy elements found containing '{keyword}'.")
 
 search_policy_elements("GRA", PolicyElements)
 
